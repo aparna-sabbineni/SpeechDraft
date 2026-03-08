@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice-to-Text Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-microphone"></i> Voice-to-Text Assistant</h1>
+            <p>Speak naturally to write emails, create tables, and generate summaries</p>
+        </header>
+
+        <div class="main-content">
+            <div class="voice-controls">
+                <div class="status-indicator">
+                    <div class="status-dot" id="statusDot"></div>
+                    <span id="statusText">Ready to listen</span>
+                </div>
+                
+                <div class="control-buttons">
+                    <button id="startBtn" class="btn btn-primary">
+                        <i class="fas fa-microphone"></i> Start Listening
+                    </button>
+                    <button id="stopBtn" class="btn btn-secondary" disabled>
+                        <i class="fas fa-stop"></i> Stop
+                    </button>
+                    <button id="clearBtn" class="btn btn-danger">
+                        <i class="fas fa-trash"></i> Clear
+                    </button>
+                </div>
+
+                <div class="voice-commands">
+                    <h3>Voice Commands</h3>
+                    <div class="command-grid">
+                        <div class="command-item">
+                            <strong>"New email"</strong> - Start a new email
+                        </div>
+                        <div class="command-item">
+                            <strong>"Create table"</strong> - Generate a table
+                        </div>
+                        <div class="command-item">
+                            <strong>"Summary"</strong> - Create a summary
+                        </div>
+                        <div class="command-item">
+                            <strong>"New line"</strong> - Add line break
+                        </div>
+                        <div class="command-item">
+                            <strong>"Period"</strong> - Add period
+                        </div>
+                        <div class="command-item">
+                            <strong>"Comma"</strong> - Add comma
+                        </div>
+                        <div class="command-item">
+                            <strong>"Question mark"</strong> - Add question mark
+                        </div>
+                        <div class="command-item">
+                            <strong>"Capitalize"</strong> - Capitalize next word
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-output">
+                <div class="output-header">
+                    <h3>Output</h3>
+                    <div class="output-controls">
+                        <button id="copyBtn" class="btn btn-small">
+                            <i class="fas fa-copy"></i> Copy
+                        </button>
+                        <button id="downloadBtn" class="btn btn-small">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                        <button id="emailBtn" class="btn btn-small">
+                            <i class="fas fa-envelope"></i> Email Template
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="output-area">
+                    <div id="transcript" class="transcript" contenteditable="true" placeholder="Your transcribed text will appear here..."></div>
+                </div>
+
+                <div class="confidence-meter">
+                    <div class="confidence-bar">
+                        <div id="confidenceLevel" class="confidence-fill"></div>
+                    </div>
+                    <span id="confidenceText">Confidence: 0%</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="templates">
+            <h3>Quick Templates</h3>
+            <div class="template-buttons">
+                <button class="template-btn" data-template="email">Email Template</button>
+                <button class="template-btn" data-template="meeting">Meeting Summary</button>
+                <button class="template-btn" data-template="report">Report Template</button>
+                <button class="template-btn" data-template="table">Table Template</button>
+            </div>
+        </div>
+
+        <div class="settings">
+            <h3>Settings</h3>
+            <div class="setting-item">
+                <label for="languageSelect">Language:</label>
+                <select id="languageSelect">
+                    <option value="en-US">English (US)</option>
+                    <option value="en-GB">English (UK)</option>
+                    <option value="es-ES">Spanish</option>
+                    <option value="fr-FR">French</option>
+                    <option value="de-DE">German</option>
+                </select>
+            </div>
+            <div class="setting-item">
+                <label for="autoCapitalize">Auto-capitalize sentences:</label>
+                <input type="checkbox" id="autoCapitalize" checked>
+            </div>
+            <div class="setting-item">
+                <label for="punctuationMode">Punctuation mode:</label>
+                <input type="checkbox" id="punctuationMode" checked>
+            </div>
+        </div>
+
+        <div class="debug-panel" id="debugPanel">
+            <h3>Debug Info</h3>
+            <div class="debug-content">
+                <div><strong>Status:</strong> <span id="debugStatus">Ready</span></div>
+                <div><strong>Last Command:</strong> <span id="debugCommand">None</span></div>
+                <div><strong>Recognition Active:</strong> <span id="debugRecognition">No</span></div>
+                <button id="toggleDebug" class="btn btn-small">Hide Debug</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 
